@@ -1,0 +1,293 @@
+:root {
+  --bg-main: #ffffff;
+  --border-color: #dfe7ef;
+
+  /* Google Arts & Culture - Exact Thin Border & Text Colors */
+  --color-nonmetal: #3b82f6; /* Mavi */
+  --bg-nonmetal: #f5f9ff;
+  --border-nonmetal: #3b82f6;
+  --border-alkali: #06b6d4; /* Turkuaz */
+  --bg-alkali: #f3fbfd;
+  --color-alkali: #06b6d4; /* Turkuaz */
+  --border-alkaline: #ff3d32; /* Kırmızı */
+  --bg-alkaline: #fff5f5;
+  --color-alkaline: #ff3d32; /* Kırmızı */
+  --border-post-transition: #1da750; /* Mor */
+  --bg-post-transition: #f4fcf7;
+  --color-post-transition: #1da750; /* Mor */
+  --border-transition: #6366f1; /* Mor */
+  --bg-transition: #f7f7fe;
+  --color-transition: #6366f1; /* Mor */
+  --border-metalloid: #a47d06; /* Turuncu */
+  --bg-metalloid: #fefbf3;
+  --color-metalloid: #a47d06; /* Turuncu */
+  --border-noble: #ec4899; /* Pembe */
+  --bg-noble: #fef6fa;
+  --color-noble: #ec4899; /* Pembe */
+  --border-lanthanide: #14b8a6; /* Koyu Yeşil */
+  --bg-lanthanide: #f3fbfb;
+  --color-lanthanide: #14b8a6; /* Koyu Yeşil */
+  --border-actinide: #f97316; /* Kiremit / Kahve */
+  --bg-actinide: #fff8f3;
+  --color-actinide: #f97316; /* Kiremit / Kahve */
+  --border-unknown: #676; /* Gri */
+  --bg-unknown: #EEE;
+  --color-unknown: #676; /* Gri */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  background-color: #14b8a6;
+  color: #ffffff;
+}
+
+/* General Layout */
+.page-container {
+  font-family: var(--font-urbanist);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  color: #2d3748;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow-y: hidden;
+  background-color: #f9fafb;
+}
+
+.table-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.table-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: #1a202c;
+  letter-spacing: -0.02em;
+}
+
+.table-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* 18-Column Grid Architecture */
+.periodic-grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(50px, 1fr));
+  gap: 6px;
+  padding: 4px;
+  min-width: 960px;
+}
+
+/* Cell Card - Pure Google White BG Style */
+.cell-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 4px;
+  background-color: #ffffff; /* Kartların içi orijinaldeki gibi bembeyaz */
+  border: 1px solid;
+  border-radius: 6px;
+  cursor: pointer;
+  aspect-ratio: 1 / 1;
+  user-select: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cell-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+
+/* Google Style Strict Active/Selected Outline */
+.cell-card.selected {
+  outline: 3px solid #a855f7 !important;
+  outline-offset: 1px;
+  transform: scale(1.04);
+  z-index: 12;
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.15);
+}
+
+.cell-number {
+  font-size: 10px;
+  text-align: left;
+  font-weight: 600;
+  padding-left: 2px;
+}
+
+.cell-symbol {
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.cell-name {
+  font-size: 9.5px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+/* Text and Border Color Dynamic Assignment */
+.cell-nonmetal {
+  border-color: var(--border-nonmetal);
+  background-color: var(--bg-nonmetal);
+  color: var(--color-nonmetal);
+}
+.cell-alkali {
+  border-color: var(--border-alkali);
+  background-color: var(--bg-alkali);
+  color: var(--color-alkali);
+}
+.cell-alkaline {
+  border-color: var(--border-alkaline);
+  background-color: var(--bg-alkaline);
+  color: var(--color-alkaline);
+}
+.cell-transition {
+  border-color: var(--border-transition);
+  background-color: var(--bg-transition);
+  color: var(--color-transition);
+}
+.cell-post-transition {
+  border-color: var(--border-post-transition);
+  background-color: var(--bg-post-transition);
+  color: var(--color-post-transition);
+}
+.cell-metalloid {
+  border-color: var(--border-metalloid);
+  background-color: var(--bg-metalloid);
+  color: var(--color-metalloid);
+}
+.cell-noble {
+  border-color: var(--border-noble);
+  background-color: var(--bg-noble);
+  color: var(--color-noble);
+}
+.cell-lanthanide {
+  border-color: var(--border-lanthanide);
+  background-color: var(--bg-lanthanide);
+  color: var(--color-lanthanide);
+}
+.cell-actinide {
+  border-color: var(--border-actinide);
+  background-color: var(--bg-actinide);
+  color: var(--color-actinide);
+}
+.cell-unknown {
+  border-color: var(--border-unknown);
+  background-color: var(--bg-unknown);
+  color: var(--color-unknown);
+}
+
+/* Sidebar Layout */
+.info-sidebar {
+  width: 360px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  overflow-y: auto;
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+.info-title {
+  font-size: 1.5rem;
+  color: #8f48d2;
+}
+
+.info-badge {
+  display: block;
+  margin-left: 12px;
+  padding: 4px 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+.info-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bohr-image {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+}
+.bohr-image img {
+  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bohr-caption {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.detail-desc {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #282828;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+.detail-label { 
+  font-weight: 600;
+  color: #8f48d2;
+}
+.detail-value {
+  font-weight: 500;
+  color: #282828;
+}
+
+.wikipedia-link {
+  display: block;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background-color: #14b8a6;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 10px;
+  text-decoration: none;
+}
