@@ -3,36 +3,36 @@
   --border-color: #dfe7ef;
 
   /* Google Arts & Culture - Exact Thin Border & Text Colors */
-  --color-nonmetal: #3b82f6; /* Mavi */
+  --color-nonmetal: #3b82f6; 
   --bg-nonmetal: #f5f9ff;
   --border-nonmetal: #3b82f6;
-  --border-alkali: #06b6d4; /* Turkuaz */
+  --border-alkali: #06b6d4; 
   --bg-alkali: #f3fbfd;
-  --color-alkali: #06b6d4; /* Turkuaz */
-  --border-alkaline: #ff3d32; /* Kırmızı */
+  --color-alkali: #06b6d4;
+  --border-alkaline: #ff3d32;
   --bg-alkaline: #fff5f5;
-  --color-alkaline: #ff3d32; /* Kırmızı */
-  --border-post-transition: #1da750; /* Mor */
+  --color-alkaline: #ff3d32;
+  --border-post-transition: #1da750;
   --bg-post-transition: #f4fcf7;
-  --color-post-transition: #1da750; /* Mor */
-  --border-transition: #6366f1; /* Mor */
+  --color-post-transition: #1da750;
+  --border-transition: #6366f1;
   --bg-transition: #f7f7fe;
-  --color-transition: #6366f1; /* Mor */
-  --border-metalloid: #a47d06; /* Turuncu */
+  --color-transition: #6366f1;
+  --border-metalloid: #a47d06;
   --bg-metalloid: #fefbf3;
-  --color-metalloid: #a47d06; /* Turuncu */
-  --border-noble: #ec4899; /* Pembe */
+  --color-metalloid: #a47d06;
+  --border-noble: #ec4899;
   --bg-noble: #fef6fa;
-  --color-noble: #ec4899; /* Pembe */
-  --border-lanthanide: #14b8a6; /* Koyu Yeşil */
+  --color-noble: #ec4899;
+  --border-lanthanide: #14b8a6; 
   --bg-lanthanide: #f3fbfb;
-  --color-lanthanide: #14b8a6; /* Koyu Yeşil */
-  --border-actinide: #f97316; /* Kiremit / Kahve */
+  --color-lanthanide: #14b8a6;
+  --border-actinide: #f97316;
   --bg-actinide: #fff8f3;
-  --color-actinide: #f97316; /* Kiremit / Kahve */
-  --border-unknown: #676; /* Gri */
+  --color-actinide: #f97316;
+  --border-unknown: #676;
   --bg-unknown: #EEE;
-  --color-unknown: #676; /* Gri */
+  --color-unknown: #676;
 }
 
 * {
@@ -104,7 +104,7 @@
   justify-content: space-between;
   padding: 6px 4px;
   background-color: #ffffff; /* Kartların içi orijinaldeki gibi bembeyaz */
-  border: 1px solid;
+  border: 1px dashed;
   border-radius: 6px;
   cursor: pointer;
   aspect-ratio: 1 / 1;
@@ -130,21 +130,21 @@
 }
 
 .cell-number {
-  font-size: 10px;
+  font-size: 0.75rem;
   text-align: left;
   font-weight: 600;
   padding-left: 2px;
 }
 
 .cell-symbol {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 500;
   text-align: center;
   line-height: 1.1;
 }
 
 .cell-name {
-  font-size: 9.5px;
+  font-size: 0.75rem;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -205,6 +205,12 @@
 }
 
 /* Sidebar Layout */
+.info-sidebar-empty {
+  width: 0;
+  border: none;
+  background-color: transparent;
+  padding: 0;
+}
 .info-sidebar {
   width: 360px;
   border: 1px solid var(--border-color);
@@ -213,6 +219,7 @@
   flex-direction: column;
   background-color: #ffffff;
   overflow-y: auto;
+  transition: width 0.3s ease;
 }
 
 .info-header {

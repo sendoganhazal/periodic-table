@@ -32,10 +32,10 @@ const getCategoryClass = (category: string, number: number): string => {
 };
 
 export const AtomInfoView: React.FC<AtomInfoViewProps> = ({ element }) => {
-  console.log(element)
   const categoryStyleClass = getCategoryClass(element?.category || '', element?.number || 0);
-
-
+  if (!element) {
+    return <aside className="info-sidebar-empty"/>;
+  }
   return (
     <aside className="info-sidebar">
       <div className="info-header">

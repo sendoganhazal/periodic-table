@@ -12,10 +12,7 @@ const getCategoryClass = (category: string, number: number): string => {
   if (!category) return 'cell-unknown';
   const cat = category.toLowerCase().trim();
 
-  // Google Arts & Culture kriteri: 109 ve 118 dahil aradaki tüm elementler "Unknown" (Gri) olmalı
-  if (number >= 109 && number <= 118) return 'cell-unknown';
 
-  // Eğer API'da başka bir yerde "unknown" kelimesi geçiyorsa garantiye alalım
   if (cat.includes('unknown')) return 'cell-unknown';
 
   if (cat.includes('noble gas')) return 'cell-noble';

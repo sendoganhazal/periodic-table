@@ -16,8 +16,8 @@ const PeriodicTableContainer = () => {
         fetchPeriodicElements()
             .then((data) => {
                 setElements(data);
-                const hydrogen = data.find((el: ElementData) => el.number === 1);
-                if (hydrogen) setSelectedElement(hydrogen);
+                // const hydrogen = data.find((el: ElementData) => el.number === 1);
+                // if (hydrogen) setSelectedElement(hydrogen);
                 setLoading(false);
             })
             .catch((err) => {
@@ -57,8 +57,8 @@ const PeriodicTableContainer = () => {
                         />
                     </div>
                 </section>
+                <AtomInfoView element={selectedElement} />
 
-                {selectedElement ? <AtomInfoView element={selectedElement} /> : null}
             </div>
         </div>
     );
