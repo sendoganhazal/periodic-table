@@ -6,18 +6,15 @@ import Link from 'next/link';
 
 interface AtomInfoViewProps {
   element: ElementData | null;
+  onClose: () => void; // -> Parent bileşenden gelecek kapatma tetikleyicisi
 }
 
 const getCategoryClass = (category: string, number: number): string => {
   if (!category) return 'cell-unknown';
   const cat = category.toLowerCase().trim();
 
-  // Google Arts & Culture kriteri: 109 ve 118 dahil aradaki tüm elementler "Unknown" (Gri) olmalı
   if (number >= 109 && number <= 118) return 'cell-unknown';
-
-  // Eğer API'da başka bir yerde "unknown" kelimesi geçiyorsa garantiye alalım
   if (cat.includes('unknown')) return 'cell-unknown';
-
   if (cat.includes('noble gas')) return 'cell-noble';
   if (cat.includes('alkali metal')) return 'cell-alkali';
   if (cat.includes('alkaline earth')) return 'cell-alkaline';
@@ -31,25 +28,40 @@ const getCategoryClass = (category: string, number: number): string => {
   return 'cell-default';
 };
 
-export const AtomInfoView: React.FC<AtomInfoViewProps> = ({ element }) => {
+export const AtomInfoView: React.FC<AtomInfoViewProps> = ({ element, onClose }) => {
   const categoryStyleClass = getCategoryClass(element?.category || '', element?.number || 0);
+  
   if (!element) {
     return <aside className="info-sidebar-empty"/>;
   }
+  
   return (
     <aside className="info-sidebar">
-      <div className="info-header">
+      
+      {/* Kapatma Butonu (Minimalist ve Şık) */}
+      <button 
+        onClick={onClose}
+        className="info-close-btn"
+        aria-label="Close panel"
+
+        onMouseEnter={(e) => (e.currentTarget.style.color = '#4a5568')}
+        onMouseLeave={(e) => (e.currentTarget.style.color = '#a0aec0')}
+      >
+        ✕
+      </button>
+
+      <div className="info-header" > 
         <h2 className="info-title">
           {element?.name} ({element?.symbol})<sup>{element?.number}</sup>
         </h2>
         <span className={`info-badge ${categoryStyleClass}`}>{element?.category}</span>
       </div>
+      
       <div className="info-body">
         {/* Bohr Model Area */}
         {
           element?.bohrModelImage || element?.spectralImg ? (
             <div className="bohr-view-box">
-
               <div className="bohr-image">
                 <Image
                   src={element?.bohrModelImage || element?.spectralImg}
@@ -59,12 +71,10 @@ export const AtomInfoView: React.FC<AtomInfoViewProps> = ({ element }) => {
                   className="bohr-model-image"
                 />
               </div>
-
               <div className="bohr-caption">Bohr model view</div>
             </div>
           ) : null
         }
-
 
         {/* Technical Properties List */}
         <div className="detail-list">

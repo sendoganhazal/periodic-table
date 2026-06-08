@@ -11,6 +11,7 @@ const PeriodicTableContainer = () => {
     const [selectedElement, setSelectedElement] = useState<ElementData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [isInfoOpen, setIsInfoOpen] = useState(false);
 
     useEffect(() => {
         fetchPeriodicElements()
@@ -25,6 +26,11 @@ const PeriodicTableContainer = () => {
                 setLoading(false);
             });
     }, []);
+
+    const handleSelectElement = (element: ElementData) => {
+        setSelectedElement(element);
+        setIsInfoOpen(true);
+    };
 
     if (loading) {
         return (
@@ -53,11 +59,16 @@ const PeriodicTableContainer = () => {
                         <TableComponent
                             elements={elements}
                             selectedElement={selectedElement}
-                            onSelectElement={setSelectedElement}
+                            onSelectElement={handleSelectElement}
                         />
                     </div>
                 </section>
-                <AtomInfoView element={selectedElement} />
+                {isInfoOpen ? (
+                    <AtomInfoView 
+                        element={selectedElement} 
+                        onClose={() => setIsInfoOpen(false)} 
+                    />
+                ) : null}
 
             </div>
         </div>
