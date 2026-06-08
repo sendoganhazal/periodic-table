@@ -73,7 +73,7 @@
 }
 
 .table-header h1 {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
   margin: 0 0 16px 0;
   color: #1a202c;
@@ -128,7 +128,7 @@
 }
 
 .cell-number {
-  font-size: 0.75rem;
+  font-size: 0.625rem;
   text-align: left;
   font-weight: 600;
   padding-left: 2px;
@@ -142,7 +142,7 @@
 }
 
 .cell-name {
-  font-size: 0.75rem;
+  font-size: 0.625rem;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -310,12 +310,25 @@
   text-decoration: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   .table-area {
     padding: 0;
   }
+
+  .info-sidebar {
+    width: 100%;
+    border-radius: 0;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .table-area {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 1439.98px) {
   .periodic-grid {
-    overflow-y: scroll;
+    overflow-x: scroll;
     appearance: none;
     padding: 20px;
   }
@@ -324,8 +337,8 @@
     width: 8px;
   }
   .periodic-grid::-webkit-scrollbar-thumb {
-    background-color: #5457cd; 
-    border-radius: 20px; 
+    background-color: #5457cd;
+    border-radius: 20px;
     transition: background-color 0.2s ease;
   }
   .periodic-grid::-webkit-scrollbar-thumb:hover {
@@ -333,9 +346,5 @@
   }
   .periodic-grid::-webkit-scrollbar-track {
     background: transparent;
-  }
-  .info-sidebar {
-    width: 100%;
-    border-radius: 0;
   }
 }
